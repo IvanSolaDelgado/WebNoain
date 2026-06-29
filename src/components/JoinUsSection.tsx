@@ -84,7 +84,7 @@ export const JoinUsSection: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 w-full">
             <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfuOQdIj502zxXxkjY2p860Re2kPC43j5ukU6ZabWtjY0OtvA/viewform?usp=publish-editor"
+              href="https://forms.gle/pBL7og4Mx3v3xAx27"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 bg-[#FF6B95] text-white px-8 py-5 font-black uppercase tracking-widest text-lg hover:bg-white hover:text-[#FF6B95] transition-all duration-300 transform hover:-translate-y-1 shadow-[0_0_20px_rgba(255,107,149,0.3)] flex items-center justify-center gap-3 group rounded-sm text-center"
