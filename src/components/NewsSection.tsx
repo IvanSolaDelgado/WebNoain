@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, ArrowRight, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { client, urlFor } from "../lib/sanity";
+import { fetchLatestNews, urlFor } from "../lib/sanity";
 import { PortableText } from "@portabletext/react";
 
 export const NewsSection: React.FC = () => {
@@ -10,15 +10,7 @@ export const NewsSection: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const query = `*[_type == "noticia"] | order(fecha desc) [0...3] {
-      _id,
-      titulo,
-      categoria,
-      fecha,
-      imagenPrincipal,
-      contenido
-    }`;
-    client.fetch(query).then((data) => {
+    fetchLatestNews().then((data) => {
       setNoticias(data);
       setLoading(false);
     });

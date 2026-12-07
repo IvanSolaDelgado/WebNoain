@@ -27,6 +27,8 @@ El enlace de preproducción es público: cualquiera que lo reciba puede abrirlo.
 
 Actualmente ambos entornos leen el dataset `production` del proyecto `swu4391l`. El código público no contiene credenciales de escritura. Editar o publicar desde el Studio de Sanity cambia el contenido que ve producción: la rama de Git no aísla los datos. Antes de probar cambios de contenido o esquemas, preparar un dataset de pruebas.
 
+En preproducción, `/api/content` consulta las tres colecciones públicas previstas desde el servidor para evitar depender de la lista CORS de Sanity. No acepta consultas arbitrarias ni permite escrituras. En producción y desarrollo local se mantiene el cliente directo de Sanity. El endpoint responde 404 fuera del entorno preview.
+
 ## Desarrollo local
 
 1. Instalar una versión de Node compatible con las dependencias.

@@ -9,7 +9,7 @@ import {
   Crown,
   Shield,
 } from "lucide-react";
-import { client, urlFor } from "../lib/sanity";
+import { fetchTeams, urlFor } from "../lib/sanity";
 
 export const TeamsSection: React.FC = () => {
   const [teams, setTeams] = useState<any[]>([]);
@@ -17,19 +17,7 @@ export const TeamsSection: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Traemos todos los equipos configurados en Sanity
-    const query = `*[_type == "equipo"] | order(idEquipo asc) {
-      _id,
-      idEquipo,
-      categoria,
-      liga,
-      entrenador,
-      pista,
-      horarios,
-      plantilla
-    }`;
-
-    client.fetch(query).then((data) => {
+    fetchTeams().then((data) => {
       setTeams(data);
       setLoading(false);
     });

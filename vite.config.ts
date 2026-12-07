@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
     // 2. AÑADIMOS tailwindcss() AQUÍ EN LOS PLUGINS
     plugins: [react(), tailwindcss()],
     define: {
+      "process.env.VERCEL_ENV": JSON.stringify(env.VERCEL_ENV || "development"),
       "process.env.API_KEY": JSON.stringify(env.GEMINI_API_KEY),
       "process.env.GEMINI_API_KEY": JSON.stringify(env.GEMINI_API_KEY),
     },

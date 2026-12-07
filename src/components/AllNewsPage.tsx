@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { client, urlFor } from "../lib/sanity";
+import { fetchNews, urlFor } from "../lib/sanity";
 import { PortableText } from "@portabletext/react";
 
 const CATEGORIES = ["TODAS", "CLUB", "AVISOS", "CRÓNICA", "ESCUELA"];
@@ -34,15 +34,7 @@ export const AllNewsPage: React.FC = () => {
     };
     window.addEventListener("scroll", handleScroll);
 
-    const query = `*[_type == "noticia"] | order(fecha desc) {
-      _id,
-      titulo,
-      categoria,
-      fecha,
-      imagenPrincipal,
-      contenido
-    }`;
-    client.fetch(query).then((data) => {
+    fetchNews().then((data) => {
       setAllNews(data);
       setLoading(false);
     });
