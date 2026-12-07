@@ -72,7 +72,7 @@ export const JoinUsSection: React.FC = () => {
             NO JUEGUES <br />
             SOLO, <br />
             {/* Fix clipping: Added pr-2 and py-1 to ensure italic text isn't cut off by overflow/clip */}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B95] to-purple-500 pr-2 py-1">
+            <span className="text-[#FF6B95] pr-2 py-1">
               ÚNETE AL RAYO
             </span>
           </h2>

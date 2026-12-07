@@ -67,12 +67,12 @@ export const Navbar: React.FC = () => {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-0 cursor-pointer group z-50"
+            className="flex items-center gap-3 cursor-pointer group z-50"
           >
             <img
-              src="/LogoSinFondo.png"
+              src="/logo-noain.png"
               alt="Logo CV Noáin"
-              className="h-14 md:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-lg -mr-2 md:-mr-3"
+              className="h-14 md:h-20 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-lg"
             />
             <div className="flex flex-col leading-none pl-1">
               <span className="font-black text-lg md:text-2xl tracking-tighter text-white group-hover:text-[#FF6B95] transition-colors uppercase">
