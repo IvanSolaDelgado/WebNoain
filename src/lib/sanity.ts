@@ -16,7 +16,18 @@ export const client = createClient({
 const builder = imageUrlBuilder(client);
 
 export function urlFor(source: any) {
-  return builder.image(source);
+  return typeof source === "string" && source.startsWith("/api/news?") ? { url: () => source } : builder.image(source);
+}
+
+export async function fetchNewsPanel() {
+  const response = await fetch("/api/news?collection=latest");
+  if (!response.ok) throw new Error("No se han podido cargar las noticias");
+  return response.json();
+}
+async function fetchManagedNews() {
+  const response = await fetch("/api/news");
+  if (!response.ok) throw new Error("No se han podido cargar las noticias");
+  return (await response.json()).items;
 }
 
 async function fetchCollection(collection: string, query: string): Promise<any[]> {
@@ -31,6 +42,6 @@ async function fetchCollection(collection: string, query: string): Promise<any[]
   return response.json();
 }
 
-export const fetchLatestNews = () => fetchCollection("latest-news", LATEST_NEWS_QUERY);
-export const fetchNews = () => fetchCollection("news", NEWS_QUERY);
+export const fetchLatestNews = async () => (await fetchNewsPanel()).items;
+export const fetchNews = () => fetchManagedNews();
 export const fetchTeams = () => fetchCollection("teams", TEAMS_QUERY);

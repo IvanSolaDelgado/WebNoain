@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { lazy, Suspense } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { NotFound } from "./pages/NotFound";
 
 // IMPORTAMOS NUESTRO COMPONENTE MANUAL
@@ -17,13 +17,16 @@ import {
   PoliticaCookies,
 } from "./pages/LegalPages";
 
-const App: React.FC = () => {
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+
+const SiteRoutes: React.FC = () => {
+  const admin = useLocation().pathname === "/gestion-rayo";
   return (
-    <Router>
       <main className="w-full min-h-screen bg-slate-950">
-        <Navbar />
+        {!admin && <Navbar />}
 
         <Routes>
+          <Route path="/gestion-rayo" element={<Suspense fallback={<div className="min-h-screen bg-slate-950" />}><AdminPage /></Suspense>} />
           {/* RUTA: PORTADA (HOME) */}
           <Route
             path="/"
@@ -62,10 +65,10 @@ const App: React.FC = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
 
-        <Footer />
+        {!admin && <Footer />}
       </main>
-    </Router>
   );
 };
 
+const App: React.FC = () => <Router><SiteRoutes /></Router>;
 export default App;

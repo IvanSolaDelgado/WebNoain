@@ -43,3 +43,7 @@ La galería de jornadas se encuentra en `/galeria` y usa el Drive del club. La e
 La web actual no necesita una clave de Gemini para arrancar. La configuración de Vite conserva referencias de la plantilla original, pero los componentes no utilizan esa API.
 
 El panel de Sanity es un proyecto independiente en `studio/`; sus dependencias se instalan allí y se arranca con `npm run dev`. No es necesario para ejecutar la web pública.
+
+## Panel de noticias
+
+Panel privado en `/gestion-rayo`. Uso, autenticación, almacenamiento y separación de entornos: [documentación de administración](docs/administracion.md).

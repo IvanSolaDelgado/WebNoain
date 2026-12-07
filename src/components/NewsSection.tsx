@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, ArrowRight, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { fetchLatestNews, urlFor } from "../lib/sanity";
+import { fetchNewsPanel, urlFor } from "../lib/sanity";
 import { PortableText } from "@portabletext/react";
 
 export const NewsSection: React.FC = () => {
   const [noticias, setNoticias] = useState<any[]>([]);
   const [selectedNews, setSelectedNews] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
+  const [settings, setSettings] = useState({ title: "Últimas noticias", subtitle: "Mantente al día de todo lo que ocurre en el CV Noáin." });
 
   useEffect(() => {
-    fetchLatestNews().then((data) => {
-      setNoticias(data);
+    fetchNewsPanel().then((data) => {
+      setNoticias(data.items);
+      setSettings(data.settings);
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, []);
 
   const getExcerpt = (blocks: any[]) => {
@@ -32,10 +34,10 @@ export const NewsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto mb-16 flex flex-col md:flex-row items-end justify-between border-b border-white/10 pb-8 gap-6">
         <div>
           <h2 className="text-4xl md:text-5xl font-black text-white tracking-widest uppercase mb-2">
-            ÚLTIMAS <span className="text-[#FF6B95]">NOTICIAS</span>
+            {settings.title}
           </h2>
           <p className="text-slate-400 font-medium">
-            Mantente al día de todo lo que ocurre en el CV Noáin.
+            {settings.subtitle}
           </p>
         </div>
         <Link
@@ -58,9 +60,9 @@ export const NewsSection: React.FC = () => {
               <div className="absolute top-4 left-4 z-20 bg-[#FF6B95] text-white text-[10px] font-black px-3 py-1 rounded uppercase tracking-widest">
                 {news.categoria}
               </div>
-              {news.imagenPrincipal && (
+              {(news.imageUrl || news.imagenPrincipal) && (
                 <img
-                  src={urlFor(news.imagenPrincipal).url()}
+                  src={urlFor((news.imageUrl || news.imagenPrincipal)).url()}
                   alt={news.titulo}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
@@ -87,7 +89,7 @@ export const NewsSection: React.FC = () => {
 
               {/* RESUMEN AUTOMÁTICO */}
               <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">
-                {getExcerpt(news.contenido)}
+                {news.descripcion || getExcerpt(news.contenido)}
               </p>
 
               <div className="pt-4 border-t border-white/5 flex items-center justify-between">
@@ -119,9 +121,9 @@ export const NewsSection: React.FC = () => {
               <X className="w-6 h-6" />
             </button>
             <div className="relative w-full h-64 md:h-80 shrink-0">
-              {selectedNews.imagenPrincipal && (
+              {(selectedNews.imageUrl || selectedNews.imagenPrincipal) && (
                 <img
-                  src={urlFor(selectedNews.imagenPrincipal).url()}
+                  src={urlFor((selectedNews.imageUrl || selectedNews.imagenPrincipal)).url()}
                   className="w-full h-full object-cover"
                   alt={selectedNews.titulo}
                 />

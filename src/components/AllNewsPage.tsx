@@ -37,7 +37,7 @@ export const AllNewsPage: React.FC = () => {
     fetchNews().then((data) => {
       setAllNews(data);
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -162,9 +162,9 @@ export const AllNewsPage: React.FC = () => {
                     <div className="absolute top-4 left-4 z-20 bg-[#FF6B95] text-white text-[10px] font-black px-3 py-1 rounded uppercase tracking-widest shadow-md">
                       {news.categoria}
                     </div>
-                    {news.imagenPrincipal && (
+                    {(news.imageUrl || news.imagenPrincipal) && (
                       <img
-                        src={urlFor(news.imagenPrincipal).url()}
+                        src={urlFor((news.imageUrl || news.imagenPrincipal)).url()}
                         alt={news.titulo}
                         className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
                       />
@@ -190,7 +190,7 @@ export const AllNewsPage: React.FC = () => {
                     </h3>
 
                     <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1 line-clamp-3 font-medium">
-                      {getExcerpt(news.contenido)}
+                      {news.descripcion || getExcerpt(news.contenido)}
                     </p>
 
                     <div className="pt-4 border-t border-white/5 flex items-center justify-between">
@@ -272,9 +272,9 @@ export const AllNewsPage: React.FC = () => {
               <X className="w-6 h-6" />
             </button>
             <div className="relative w-full h-72 md:h-96 shrink-0">
-              {selectedNews.imagenPrincipal && (
+              {(selectedNews.imageUrl || selectedNews.imagenPrincipal) && (
                 <img
-                  src={urlFor(selectedNews.imagenPrincipal).url()}
+                  src={urlFor((selectedNews.imageUrl || selectedNews.imagenPrincipal)).url()}
                   className="w-full h-full object-cover"
                   alt={selectedNews.titulo}
                 />
