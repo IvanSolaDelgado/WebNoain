@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Club Voleibol Noáin
 
-# Run and deploy your AI Studio app
+Web oficial del club, construida con React, TypeScript, Vite y Tailwind CSS. Las noticias y los equipos se consultan en Sanity.
 
-This contains everything you need to run your app locally.
+## Entornos
 
-View your app in AI Studio: https://ai.studio/apps/drive/1sZ4T8hxzBDgox-iPP14dvMpkHrEeRDZX
+| Entorno | Rama | URL |
+| --- | --- | --- |
+| Producción | `main` | https://www.cvnoain.com |
+| Preproducción | `codex/preproduccion` | https://web-noain-git-codex-preproduccion-ivansoladelgados-projects.vercel.app |
 
-## Run Locally
+Vercel genera un despliegue automático al subir cambios a cada rama. La URL de rama de preproducción muestra su último despliegue correcto.
 
-**Prerequisites:**  Node.js
+## Flujo de trabajo
 
+1. Preparar los cambios en `codex/preproduccion`.
+2. Comprobar el despliegue de preproducción y compartir su enlace con el equipo.
+3. Recoger ajustes y esperar el OK explícito del responsable.
+4. Abrir una pull request hacia `main`, revisar y fusionar tras la aprobación.
+5. Comprobar el despliegue automático de producción.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+No subir cambios directamente a `main` ni promover una preproducción a producción sin ese OK.
+
+El enlace de preproducción es público: cualquiera que lo reciba puede abrirlo. Vercel añade `X-Robots-Tag: noindex` a los despliegues de preview; esto no constituye autenticación ni garantiza privacidad.
+
+## Contenido de Sanity
+
+Actualmente ambos entornos leen el dataset `production` del proyecto `swu4391l`. El código público no contiene credenciales de escritura. Editar o publicar desde el Studio de Sanity cambia el contenido que ve producción: la rama de Git no aísla los datos. Antes de probar cambios de contenido o esquemas, preparar un dataset de pruebas.
+
+## Desarrollo local
+
+1. Instalar una versión de Node compatible con las dependencias.
+2. Ejecutar `npm ci` en la raíz.
+3. Ejecutar `npm run dev` y abrir http://localhost:3000.
+4. Ejecutar `npm run build` para generar `dist/`.
+
+La web actual no necesita una clave de Gemini para arrancar. La configuración de Vite conserva referencias de la plantilla original, pero los componentes no utilizan esa API.
+
+El panel de Sanity es un proyecto independiente en `studio/`; sus dependencias se instalan allí y se arranca con `npm run dev`. No es necesario para ejecutar la web pública.
