@@ -1,4 +1,4 @@
-import { get, put, BlobPreconditionFailedError } from "@vercel/blob";
+import { get, head, put, BlobPreconditionFailedError } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import type { NewsCatalog, NewsItem } from "../src/lib/newsTypes.js";
 
@@ -6,10 +6,21 @@ export class AdminError extends Error { constructor(message: string, public stat
 export const contentRoot = () => `news/${process.env.VERCEL_ENV === "production" ? "production" : "preview"}`;
 const options = () => ({ token: process.env.BLOB_READ_WRITE_TOKEN });
 export async function readPrivateJson<T>(path: string): Promise<{ data: T; etag: string } | null> {
-  const blob = await get(path, { ...options(), access: "private", useCache: false });
-  if (!blob) return null;
-  if (blob.statusCode !== 200 || blob.blob.size > 4_000_000) throw new AdminError("No se pudo leer el contenido", 502);
-  return { data: await new Response(blob.stream).json(), etag: blob.blob.etag };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const blob = await get(path, { ...options(), access: "private", useCache: false });
+    if (!blob) return null;
+    if (blob.statusCode !== 200 || blob.blob.size > 4_000_000) throw new AdminError("No se pudo leer el contenido", 502);
+    const data = await new Response(blob.stream).json();
+    // HTTP GET may expose a weak ETag after transfer encoding. Conditional writes
+    // require the strong storage ETag. Confirm both refer to the same revision.
+    if (blob.blob.etag.startsWith("W/")) {
+      const metadata = await head(path, options());
+      if (metadata.etag !== blob.blob.etag.slice(2)) continue;
+      return { data, etag: metadata.etag };
+    }
+    return { data, etag: blob.blob.etag };
+  }
+  throw new AdminError("El contenido está cambiando. Inténtalo de nuevo.", 409);
 }
 export async function writePrivateJson(path: string, data: unknown, etag?: string) {
   return put(path, JSON.stringify(data), { ...options(), access: "private", contentType: "application/json", addRandomSuffix: false,

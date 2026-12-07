@@ -8,7 +8,7 @@ export function NewsEditor({ content, onChange }: { content: any[]; onChange: (c
   const [href, setHref] = useState("");
   const [error, setError] = useState("");
   const editor = useEditor({ extensions: [StarterKit.configure({ link: { openOnClick: false, protocols: ["http", "https", "mailto", "tel"] }, heading: { levels: [1, 2, 3, 4, 5, 6] } })],
-    content: portableToEditor(content), immediatelyRender: false, onUpdate: ({ editor }) => onChange(editorToPortable(editor.getJSON())),
+    content: portableToEditor(content), immediatelyRender: false, shouldRerenderOnTransaction: true, onUpdate: ({ editor }) => onChange(editorToPortable(editor.getJSON())),
     editorProps: { attributes: { class: "admin-rich-editor", role: "textbox", "aria-label": "Contenido de la noticia", "aria-multiline": "true" } } });
   if (!editor) return <p>Cargando editor…</p>;
   const button = (label: string, active: boolean, action: () => void) => <button key={label} type="button" aria-pressed={active} onClick={action} className={`rounded-lg px-3 py-2 text-sm font-bold transition ${active ? "bg-[#FF6B95] text-slate-950" : "text-slate-300 hover:bg-white/10"}`}>{label}</button>;

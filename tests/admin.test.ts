@@ -55,6 +55,8 @@ test("el editor conserva formato y enlaces al convertir Portable Text", () => {
   assert.equal(restored[0].children[0].text, content[0].children[0].text);
   assert.ok(restored[0].children[0].marks.includes("strong"));
   assert.equal(restored[0].markDefs[0].href, "https://cvnoain.com");
+  const list = [1, 2, 1].map((level, index) => ({ ...content[0], _key: `list-${index}`, listItem: "bullet", level }));
+  assert.deepEqual(editorToPortable(portableToEditor(list)).map(b => b.level), [1, 2, 1]);
 });
 test("rechaza cuerpos excesivos antes de procesar contenido", async () => {
   await assert.rejects(() => boundedBody(new Request(origin, { method: "POST", body: "too much" }), 3), (e: AdminError) => e.status === 413);

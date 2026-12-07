@@ -4,6 +4,7 @@ const uid = () => crypto.randomUUID();
 const markName: Record<string, string> = { strong: "bold", em: "italic", underline: "underline", "strike-through": "strike", code: "code" };
 export function portableToEditor(blocks: any[] = []): JSONContent {
   const content: JSONContent[] = [];
+  const lists: JSONContent[] = [];
   const toNode = (block: any): JSONContent => {
     const spans = (block.children ?? []).flatMap((span: any) => {
       const marks = (span.marks ?? []).flatMap((name: string) => {
@@ -22,10 +23,17 @@ export function portableToEditor(blocks: any[] = []): JSONContent {
     const node = toNode(block);
     if (block.listItem) {
       const type = block.listItem === "number" ? "orderedList" : "bulletList";
-      const previous = content[content.length - 1];
-      if (previous?.type === type) previous.content!.push({ type: "listItem", content: [node] });
-      else content.push({ type, content: [{ type: "listItem", content: [node] }] });
-    } else content.push(node);
+      const level = Math.min(6, Math.max(1, Number(block.level) || 1), lists.length + 1);
+      lists.length = Math.min(lists.length, level);
+      let list = lists[level - 1];
+      if (!list || list.type !== type) {
+        list = { type, content: [] };
+        if (level === 1) content.push(list);
+        else lists[level - 2].content!.at(-1)!.content!.push(list);
+        lists[level - 1] = list;
+      }
+      list.content!.push({ type: "listItem", content: [node] });
+    } else { lists.length = 0; content.push(node); }
   }
   return { type: "doc", content: content.length ? content : [{ type: "paragraph" }] };
 }
