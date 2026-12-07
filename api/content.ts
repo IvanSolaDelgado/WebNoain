@@ -1,4 +1,4 @@
-import { LATEST_NEWS_QUERY, NEWS_QUERY, TEAMS_QUERY } from "../src/lib/contentQueries.ts";
+import { LATEST_NEWS_QUERY, NEWS_QUERY, TEAMS_QUERY } from "../src/lib/contentQueries.js";
 
 const queries = new Map([
   ["latest-news", LATEST_NEWS_QUERY],
