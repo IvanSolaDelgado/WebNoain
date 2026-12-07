@@ -20,3 +20,39 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+.gallery-art {
+  background: radial-gradient(ellipse at 15% 15%, #ff6b951c, transparent 65%), #101827;
+}
+
+.gallery-court {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1.65;
+  left: -12%;
+  top: 10%;
+  transform: rotate(-28deg);
+  border: 1px solid #ff6b9529;
+  background: linear-gradient(90deg, transparent calc(50% - .5px), #ff6b9529 50%, transparent calc(50% + .5px));
+}
+
+.gallery-court::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0;
+  border-top: 1px solid #ff6b951f;
+  border-bottom: 1px solid #ff6b951f;
+}
+
+.gallery-hero-grid {
+  background-image: linear-gradient(#ffffff04 1px, transparent 1px), linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #galeria *, [aria-label="Álbumes de jornadas"] *, dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

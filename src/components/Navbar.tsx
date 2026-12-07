@@ -21,6 +21,12 @@ export const Navbar: React.FC = () => {
   const handleNavigation = (e: React.MouseEvent, targetId: string) => {
     e.preventDefault();
 
+    if (targetId === "galeria") {
+      navigate("/galeria");
+      setIsMobileMenuOpen(false);
+      return;
+    }
+
     if (location.pathname === "/") {
       const element = document.getElementById(targetId);
       if (element) {
@@ -48,6 +54,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "Actualidad", id: "actualidad" },
+    { name: "Galería", id: "galeria" },
     /*{ name: "Equipos", id: "equipos" },*/
     { name: "Inscripciones", id: "inscripciones" },
     { name: "Contacto", id: "contacto" },
@@ -89,7 +96,7 @@ export const Navbar: React.FC = () => {
             {navLinks.map((link) => (
               <a
                 key={link.name}
-                href={`#${link.id}`}
+                href={link.id === "galeria" ? "/galeria" : `/#${link.id}`}
                 onClick={(e) => handleNavigation(e, link.id)}
                 className="text-sm font-bold uppercase tracking-widest text-white hover:text-[#FF6B95] transition-colors relative cursor-pointer"
               >
@@ -104,6 +111,8 @@ export const Navbar: React.FC = () => {
           */}
           <button
             className="lg:hidden text-white hover:text-[#FF6B95] transition-colors relative z-50 p-2"
+            aria-label="Abrir menú de navegación"
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-8 h-8" />
@@ -115,6 +124,7 @@ export const Navbar: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-slate-950 z-[100] flex flex-col items-center justify-center animate-fadeIn overflow-y-auto py-10">
           <button
+            aria-label="Cerrar menú de navegación"
             onClick={() => setIsMobileMenuOpen(false)}
             className="absolute top-6 right-6 text-white hover:text-[#FF6B95] transition-colors p-2"
           >
@@ -133,7 +143,7 @@ export const Navbar: React.FC = () => {
             {navLinks.map((link) => (
               <a
                 key={link.name}
-                href={`#${link.id}`}
+                href={link.id === "galeria" ? "/galeria" : `/#${link.id}`}
                 onClick={(e) => handleNavigation(e, link.id)}
                 className="text-xl md:text-2xl font-bold uppercase tracking-widest text-white hover:text-[#FF6B95] transition-colors"
               >

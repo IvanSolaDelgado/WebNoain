@@ -9,6 +9,8 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { Home } from "./components/Home";
 import { AllNewsPage } from "./components/AllNewsPage";
+import { GalleryPage } from "./pages/GalleryPage";
+import { GalleryAlbumPage } from "./pages/GalleryAlbumPage";
 import {
   AvisoLegal,
   PoliticaPrivacidad,
@@ -49,6 +51,9 @@ const App: React.FC = () => {
               </>
             }
           />
+
+          <Route path="/galeria" element={<><SEO title="Galería" description="Revive las jornadas del CV Noáin en imágenes. Fotos de nuestros equipos infantil, cadete, juvenil y sénior." /><GalleryPage /></>} />
+          <Route path="/galeria/:albumId" element={<GalleryAlbumPage />} />
 
           <Route path="/aviso-legal" element={<AvisoLegal />} />
           <Route path="/privacidad" element={<PoliticaPrivacidad />} />

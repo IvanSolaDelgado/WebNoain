@@ -29,6 +29,10 @@ Actualmente ambos entornos leen el dataset `production` del proyecto `swu4391l`.
 
 En preproducción, `/api/content` consulta las tres colecciones públicas previstas desde el servidor para evitar depender de la lista CORS de Sanity. No acepta consultas arbitrarias ni permite escrituras. En producción y desarrollo local se mantiene el cliente directo de Sanity. El endpoint responde 404 fuera del entorno preview.
 
+## Galería
+
+La galería de jornadas se encuentra en `/galeria` y usa el Drive del club. La estructura de carpetas está creada; la sincronización autónoma requiere configurar la credencial de lectura en Vercel. Consulta [la guía de la galería](docs/galeria-drive.md) para activar la conexión y publicar nuevas jornadas. El panel de administración queda fuera de esta iteración.
+
 ## Desarrollo local
 
 1. Instalar una versión de Node compatible con las dependencias.
