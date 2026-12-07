@@ -2,6 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { GoogleAuth } from "google-auth-library";
 import type { GalleryAlbum, GalleryAlbumDetail, GalleryCatalog, GalleryPhoto } from "../src/lib/galleryTypes.js";
 import { INITIAL_GALLERY_ROOT, initialGallery } from "./gallerySeed.js";
+import { latestMatchdayFirst } from "../src/lib/galleryOrder.js";
 
 const FOLDER = "application/vnd.google-apps.folder";
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
@@ -71,7 +72,7 @@ export async function buildCatalog(source: DriveSource, rootId: string, photo: P
     return { teams, albums: albumGroups.flat() };
   });
   return { connection: "connected", categories: categoryFiles.map(({ id, name }) => ({ id, name })),
-    teams: groups.flatMap(group => group.teams), albums: groups.flatMap(group => group.albums).filter(album => album.photoCount > 0).sort((a, b) => collator.compare(b.name, a.name)) };
+    teams: groups.flatMap(group => group.teams), albums: groups.flatMap(group => group.albums).filter(album => album.photoCount > 0).sort(latestMatchdayFirst) };
 }
 
 export async function readAlbum(source: DriveSource, rootId: string, albumId: string, photo: PhotoMapper): Promise<GalleryAlbumDetail> {

@@ -3,11 +3,12 @@ import { ArrowRight, Camera } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useGalleryCatalog } from "../lib/useGallery";
 import { GalleryCard, GalleryErrorState, GalleryLoading } from "./GalleryCard";
+import { latestMatchdayFirst } from "../lib/galleryOrder";
 
 export const GallerySection: React.FC = () => {
   const { data, loading, error, retry } = useGalleryCatalog();
   const [category, setCategory] = useState("all");
-  const albums = data?.albums.filter(album => album.photoCount > 0 && (category === "all" || album.categoryId === category)).slice(0, 3) ?? [];
+  const albums = data?.albums.filter(album => album.photoCount > 0 && (category === "all" || album.categoryId === category)).sort(latestMatchdayFirst).slice(0, 3) ?? [];
 
   return (
     <section id="galeria" className="relative overflow-hidden border-y border-white/5 bg-slate-950 px-6 py-24 md:px-12 lg:px-24 scroll-mt-24">

@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   FileText,
   Cookie,
-  ExternalLink,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -78,24 +77,16 @@ export const Footer: React.FC = () => {
               </li>
             </ul>
 
-            {/* BOTÓN INSTAGRAM "CARD" */}
-            <a
-              href="https://www.instagram.com/cvnoain/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 group flex items-center gap-4 bg-white/5 hover:bg-[#FF6B95] border border-white/10 hover:border-[#FF6B95] p-4 rounded-xl transition-all duration-300 w-full sm:w-fit"
-            >
-              <div className="bg-slate-950 p-2 rounded-lg group-hover:bg-white/20 transition-colors">
-                <Instagram className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 group-hover:text-white/90">
-                  Síguenos en
-                </span>
-                <span className="font-bold text-white">@cvnoain</span>
-              </div>
-              <ExternalLink className="w-4 h-4 ml-2 text-slate-500 group-hover:text-white opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
-            </a>
+            <div className="mt-4 grid grid-cols-2 gap-3" aria-label="Redes sociales del club">
+              <a href="https://www.instagram.com/cvnoain/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de CV Noáin: @cvnoain" className="group flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:border-[#FF6B95] hover:bg-[#FF6B95]">
+                <span className="shrink-0 rounded-lg bg-slate-950 p-2 transition-colors group-hover:bg-white/20"><Instagram aria-hidden="true" className="h-5 w-5" /></span>
+                <span className="min-w-0"><span className="block text-[10px] uppercase tracking-wider text-slate-400 group-hover:text-white">Instagram</span><span className="text-xs font-bold text-white">@cvnoain</span></span>
+              </a>
+              <a href="https://www.tiktok.com/@cvnoain" target="_blank" rel="noopener noreferrer" aria-label="TikTok de CV Noáin: @cvnoain" className="group flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:border-[#FF6B95] hover:bg-[#FF6B95]">
+                <span className="shrink-0 rounded-lg bg-slate-950 p-2 transition-colors group-hover:bg-white/20"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M16.5 2h-4v13.6a3.1 3.1 0 1 1-2.7-3.1V8.4a7.1 7.1 0 1 0 6.7 7.1V8.9A9.1 9.1 0 0 0 22 10V6a5.5 5.5 0 0 1-5.5-4Z" /></svg></span>
+                <span className="min-w-0"><span className="block text-[10px] uppercase tracking-wider text-slate-400 group-hover:text-white">TikTok</span><span className="text-xs font-bold text-white">@cvnoain</span></span>
+              </a>
+            </div>
           </div>
 
           {/* COLUMNA 3: LEGAL */}

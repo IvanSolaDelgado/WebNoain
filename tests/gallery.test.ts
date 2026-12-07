@@ -3,11 +3,17 @@ import test from "node:test";
 import sharp from "sharp";
 import { GET } from "../api/gallery.ts";
 import { buildCatalog, createDriveSource, GalleryError, imageResponse, photoSigner, readAlbum, verifyImage, type DriveFile, type DriveSource } from "../server/gallery.ts";
+import { latestMatchdayFirst } from "../src/lib/galleryOrder.ts";
 
 const folder = (id: string, name: string, parent: string): DriveFile => ({ id, name, mimeType: "application/vnd.google-apps.folder", parents: [parent] });
 const photo = (id: string, name: string, parent: string): DriveFile => ({ id, name, mimeType: "image/jpeg", parents: [parent], modifiedTime: "2026-12-07T10:00:00Z", imageMediaMetadata: { width: 1200, height: 800 } });
 const now = 1_800_000_000_000;
 const mapper = photoSigner("root", "test-signing-key", now);
+
+test("las jornadas se ordenan de mayor a menor aunque cambien prefijos, ceros o rivales", () => {
+  const albums = ["Jornada 2 · Z", "Jornada 10 · A", "Liga · Jornada 26", "Jornada 01", "Jornada 9", "Jornada 02 · A"].map(name => ({ name }));
+  assert.deepEqual(albums.sort(latestMatchdayFirst).map(a => a.name), ["Liga · Jornada 26", "Jornada 10 · A", "Jornada 9", "Jornada 2 · Z", "Jornada 02 · A", "Jornada 01"]);
+});
 
 function fixture() {
   const files = [folder("category", "Sénior", "root"), folder("team", "Sénior A mixto", "category"),

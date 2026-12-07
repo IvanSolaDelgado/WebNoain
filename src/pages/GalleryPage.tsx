@@ -2,12 +2,13 @@ import React, { useEffect, useState } from "react";
 import { Camera, X, Zap } from "lucide-react";
 import { useGalleryCatalog } from "../lib/useGallery";
 import { GalleryCard, GalleryErrorState, GalleryLoading } from "../components/GalleryCard";
+import { latestMatchdayFirst } from "../lib/galleryOrder";
 
 export const GalleryPage: React.FC = () => {
   const { data, loading, error, retry } = useGalleryCatalog();
   const [category, setCategory] = useState("all");
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  const albums = data?.albums.filter(album => album.photoCount > 0 && (category === "all" || album.categoryId === category)) ?? [];
+  const albums = data?.albums.filter(album => album.photoCount > 0 && (category === "all" || album.categoryId === category)).sort(latestMatchdayFirst) ?? [];
   const photoCount = data?.albums.reduce((count, album) => count + album.photoCount, 0) ?? 0;
   const reset = () => setCategory("all");
 
