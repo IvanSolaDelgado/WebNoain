@@ -70,6 +70,7 @@ test("rechaza álbumes que no pertenecen a la jerarquía de la galería", async 
 
 test("los enlaces firmados caducan y no permiten sustituir archivo, raíz o tamaño", () => {
   const image = mapper(photo("picture", "01.jpg", "album"), "album");
+  assert.equal(image.imageUrl, photoSigner("root", "test-signing-key", now + 60_000)(photo("picture", "01.jpg", "album"), "album").imageUrl);
   const params = new URL(image.imageUrl, "https://gallery.example").searchParams;
   assert.equal(verifyImage(params, "root", "test-signing-key", now).id, "picture");
   assert.throws(() => verifyImage(params, "other-root", "test-signing-key", now), GalleryError);
@@ -94,7 +95,7 @@ test("sirve WebP optimizado y rechaza imágenes movidas fuera del álbum", async
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Content-Type"), "image/webp");
   const metadata = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
-  assert.equal(metadata.width, 800); assert.equal(metadata.height, 600);
+  assert.equal(metadata.width, 800); assert.equal(metadata.height, 571);
   parent = "another-album";
   await assert.rejects(() => imageResponse(params, "root", connection), (error: GalleryError) => error.status === 404);
 });

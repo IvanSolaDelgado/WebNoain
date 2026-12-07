@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     return Response.json(data, { headers: { "Cache-Control": "public, max-age=0, s-maxage=60" } });
   } catch (error) {
     const status = error instanceof GalleryError ? error.status : 502;
-    console.error("Gallery request failed", error instanceof GalleryError ? error.message : "Unexpected upstream error");
+    if (status >= 500) console.error("Gallery request failed", error instanceof GalleryError ? error.message : "Unexpected upstream error");
     return Response.json({ error: status === 404 ? "Álbum o imagen no encontrado" : "La galería no está disponible en este momento" }, { status, headers: { "Cache-Control": "no-store" } });
   }
 }

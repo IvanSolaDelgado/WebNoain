@@ -29,6 +29,8 @@ export interface DriveSource {
 }
 
 export type PhotoMapper = (file: DriveFile, albumId: string) => GalleryPhoto;
+// Reuse Google's own credential/token cache within a warm function instance.
+let cachedAuth: { key: string; auth: GoogleAuth } | undefined;
 const validId = (id: string) => /^[\w-]{1,200}$/.test(id);
 const visible = (file: DriveFile) => !/^[._]/.test(file.name);
 const folders = (files: DriveFile[]) => files.filter(file => file.mimeType === FOLDER && visible(file));
@@ -92,7 +94,8 @@ export async function readAlbum(source: DriveSource, rootId: string, albumId: st
 }
 
 export function photoSigner(rootId: string, key: string, now = Date.now()) {
-  const expires = Math.floor(now / 1000) + 3600;
+  // Keep image URLs stable between catalogue refreshes; valid for 15–30 minutes.
+  const expires = (Math.floor(now / 900_000) + 2) * 900;
   return (file: DriveFile, albumId: string): GalleryPhoto => {
     const version = file.modifiedTime ?? "original";
     const signature = signImage(rootId, key, file.id, albumId, version, String(expires));
@@ -142,8 +145,11 @@ function credentials() {
 export function galleryConnection() {
   const credential = credentials();
   if (!credential) return null;
-  const auth = new GoogleAuth({ credentials: credential, scopes: ["https://www.googleapis.com/auth/drive.readonly"] });
   const key = createHash("sha256").update(`cvnoain-gallery:${credential.private_key}`).digest("hex");
+  if (!cachedAuth || cachedAuth.key !== key) {
+    cachedAuth = { key, auth: new GoogleAuth({ credentials: credential, scopes: ["https://www.googleapis.com/auth/drive.readonly"] }) };
+  }
+  const auth = cachedAuth.auth;
   const request = async (url: URL) => {
     const token = await auth.getAccessToken();
     if (!token) throw new GalleryError("No se ha podido conectar con la galería", 503);
@@ -211,7 +217,8 @@ export async function imageResponse(params: URLSearchParams, rootId: string, con
   } finally { reader.releaseLock(); }
   const { default: sharp } = await import("sharp");
   const photo = sharp(Buffer.concat(chunks), { limitInputPixels: 80_000_000 }).rotate();
-  const output = await (size === "thumb" ? photo.resize(800, 600, { fit: "cover" }) : photo.resize(1920, 1920, { fit: "inside", withoutEnlargement: true })).webp({ quality: 82 }).toBuffer();
+  const dimension = size === "thumb" ? 800 : 1920;
+  const output = await photo.resize(dimension, dimension, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
   return new Response(new Uint8Array(output), { headers: {
     "Content-Type": "image/webp", "Cache-Control": "public, max-age=300, s-maxage=900", "X-Content-Type-Options": "nosniff",
   } });
