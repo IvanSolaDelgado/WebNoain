@@ -33,7 +33,10 @@ test("descubre carpetas nuevas sin cambiar la configuración y selecciona portad
   assert.equal(refreshed.albums[0].id, "new-album");
   files.splice(files.findIndex(file => file.id === "new-photo"), 1);
   const removed = await buildCatalog(source, "root", mapper);
-  assert.equal(removed.albums[0].photoCount, 0);
+  assert.equal(removed.albums.length, 1);
+  assert.ok(!removed.albums.some(album => album.id === "new-album"));
+  files.push(photo("returned-photo", "01.jpg", "new-album"));
+  assert.equal((await buildCatalog(source, "root", mapper)).albums[0].id, "new-album");
 });
 
 test("lee todas las páginas de Drive, incluso cuando una página está vacía", async () => {
@@ -110,8 +113,8 @@ test("sin credenciales devuelve el catálogo vacío real y nunca simula sincroni
     const data = await response.json();
     assert.equal(response.status, 200); assert.equal(data.connection, "pending");
     assert.equal(data.categories.length, 4); assert.equal(data.teams.length, 5);
-    assert.ok(data.albums.every((album: { photoCount: number }) => album.photoCount === 0));
-    const detail = await GET(new Request(`https://gallery.example/api/gallery?album=${data.albums[0].id}`));
+    assert.deepEqual(data.albums, []);
+    const detail = await GET(new Request(`https://gallery.example/api/gallery?album=1dFFmTEU93WGGVsE8_pbxetnkpstv-qoQ`));
     assert.equal(detail.status, 200); assert.deepEqual((await detail.json()).photos, []);
     const invalid = await GET(new Request("https://gallery.example/api/gallery?album=missing"));
     assert.equal(invalid.status, 404);

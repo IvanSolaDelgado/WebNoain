@@ -71,7 +71,7 @@ export async function buildCatalog(source: DriveSource, rootId: string, photo: P
     return { teams, albums: albumGroups.flat() };
   });
   return { connection: "connected", categories: categoryFiles.map(({ id, name }) => ({ id, name })),
-    teams: groups.flatMap(group => group.teams), albums: groups.flatMap(group => group.albums).sort((a, b) => collator.compare(b.name, a.name)) };
+    teams: groups.flatMap(group => group.teams), albums: groups.flatMap(group => group.albums).filter(album => album.photoCount > 0).sort((a, b) => collator.compare(b.name, a.name)) };
 }
 
 export async function readAlbum(source: DriveSource, rootId: string, albumId: string, photo: PhotoMapper): Promise<GalleryAlbumDetail> {

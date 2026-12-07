@@ -7,7 +7,7 @@ import { GalleryCard, GalleryErrorState, GalleryLoading } from "./GalleryCard";
 export const GallerySection: React.FC = () => {
   const { data, loading, error, retry } = useGalleryCatalog();
   const [category, setCategory] = useState("all");
-  const albums = data?.albums.filter(album => category === "all" || album.categoryId === category).slice(0, 3) ?? [];
+  const albums = data?.albums.filter(album => album.photoCount > 0 && (category === "all" || album.categoryId === category)).slice(0, 3) ?? [];
 
   return (
     <section id="galeria" className="relative overflow-hidden border-y border-white/5 bg-slate-950 px-6 py-24 md:px-12 lg:px-24 scroll-mt-24">

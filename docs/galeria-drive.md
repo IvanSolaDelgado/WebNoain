@@ -6,16 +6,20 @@
 
 ```text
 Galería CV Noain/
-  Infantil/Infantil femenino/Jornada 01/
-  Cadete/Cadete femenino/Jornada 01/
-  Juvenil/Juvenil femenino/Jornada 01/
-  Sénior/Sénior A mixto/Jornada 01/
-  Sénior/Sénior B mixto/Jornada 01/
+  Infantil/Infantil femenino/Jornada 01 ... Jornada 26/
+  Cadete/Cadete femenino/Jornada 01 ... Jornada 22/
+  Juvenil/Juvenil femenino/Jornada 01 ... Jornada 17/
+  Sénior/Sénior A mixto/Jornada 01 ... Jornada 25/
+  Sénior/Sénior B mixto/Jornada 01 ... Jornada 25/
 ```
 
-Estas carpetas existen y están vacías. La primera iteración no publica fotografías de muestra ni cambia permisos de Drive.
+Hay 115 carpetas de jornadas preparadas. Juvenil cubre la primera fase (17 jornadas); la segunda fase se añadirá cuando se conozca el calendario. La galería solo lista jornadas con imágenes compatibles; las vacías permanecen en Drive y se publican automáticamente al subir fotos. Las imágenes con nombre PRUEBA son muestras del balón de la web y se pueden retirar al terminar la revisión.
 
-## Activar la conexión una sola vez
+## Conexión con Drive
+
+Configurada en Preview con el proyecto Google Cloud `cv-noain-web`, Drive API habilitada y la cuenta `galeria-web@cv-noain-web.iam.gserviceaccount.com` como lectora exclusivamente de la carpeta de la galería. La credencial está guardada como secreto en Vercel.
+
+### Pasos para reproducir la configuración
 
 La conexión de Google Drive del chat de Codex no se comparte con la aplicación en Vercel. Para acceder de forma autónoma y de solo lectura:
 
@@ -24,7 +28,7 @@ La conexión de Google Drive del chat de Codex no se comparte con la aplicación
 3. En Drive, compartir **únicamente la carpeta Galería CV Noain** con el correo de esa cuenta de servicio como **Lector**. No hacer público el resto de Drive.
 4. Crear una clave JSON de esa cuenta y guardarla directamente en Vercel → proyecto `web-noain` → Environment Variables, como Secret `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON`, solo para **Preview** durante las pruebas. No pegar la clave en el chat ni subirla al repositorio.
 5. `GOOGLE_DRIVE_GALLERY_ROOT_ID` ya está configurada en Preview con el ID de la carpeta raíz. Volver a desplegar `codex/preproduccion` después de añadir la credencial.
-6. Comprobar que `/api/gallery` devuelve `connection: "connected"`. Hasta entonces devuelve `pending` y solo muestra la estructura vacía creada, sin afirmar que está sincronizada.
+6. Comprobar que `/api/gallery` devuelve `connection: "connected"`. Hasta entonces devuelve `pending` con el listado de álbumes vacío, sin afirmar que está sincronizada.
 
 Para producción, añadir las mismas variables al entorno Production únicamente al aprobar y fusionar la galería. El código y la configuración actual de `main` no se modifican en esta iteración.
 
@@ -42,7 +46,7 @@ La aplicación solo lee el árbol configurado y publica su contenido en la galer
 
 ## Rutas y comprobaciones
 
-- `/galeria`: categorías, equipos, búsqueda, portadas y orden de jornadas.
+- `/galeria`: selector de categorías y portadas de jornadas con fotos, ordenadas por número de jornada descendente.
 - `/galeria/:albumId`: fotos y visor con teclado, cierre con Escape y foco contenido en el diálogo.
 - `/api/gallery`: catálogo.
 - `/api/gallery?album=...`: álbum; verifica su pertenencia al árbol de la galería.

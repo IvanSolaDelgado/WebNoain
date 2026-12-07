@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     const albumId = params.get("album");
     if (!connection) {
       const catalog = pendingGallery(root);
-      if (!albumId) return Response.json(catalog, { headers: { "Cache-Control": "no-store" } });
+      if (!albumId) return Response.json({ ...catalog, albums: [] }, { headers: { "Cache-Control": "no-store" } });
       const album = catalog.albums.find(item => item.id === albumId);
       if (!album) throw new GalleryError("Álbum no encontrado", 404);
       return Response.json({ connection: "pending", album, category: catalog.categories.find(item => item.id === album.categoryId),
