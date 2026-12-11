@@ -13,7 +13,7 @@
   .rotation-brand strong { font-size: 10px; }
   .rotation-brand small { display: none; }
   .rotation-header-actions .board-secondary, .rotation-header-actions .board-icon { min-height: 34px; padding: 5px 9px; }
-  .rotation-workspace, .presenting .rotation-workspace { max-width: 1180px; grid-template-columns: minmax(0, 1fr) clamp(210px, 28vw, 260px); gap: 16px; margin-top: 6px; align-items: start; }
+  .rotation-workspace, .presenting .rotation-workspace { max-width: 1180px; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 6px; align-items: start; }
   .rotation-stage, .presenting .rotation-stage { width: 100%; max-width: none; margin: 0; }
   .board-heading, .presenting .board-heading { gap: 12px; margin-bottom: 5px; }
   .board-heading > div:first-child { min-width: 0; flex: 1; }
@@ -25,36 +25,37 @@
   .board-rotation-mark strong, .presenting .board-rotation-mark strong { font-size: 25px; }
   .board-court-wrap, .presenting .board-court-wrap { max-width: none; }
   .board-net-label { padding-bottom: 5px; font-size: 7px; }
-  .board-court { aspect-ratio: auto; height: calc(100dvh - 106px); min-height: 180px; }
-  .board-zone { height: 44%; }
+  .board-court { aspect-ratio: auto; height: calc(100dvh - 120px); min-height: 0; }
+  .board-zone { height: 50%; }
   .z4, .z3, .z2 { top: 0; }
   .z5, .z6, .z1 { top: 50%; }
   .board-zone-label { margin-bottom: 3px; font-size: 9px; }
   .board-player { gap: 4px; padding-top: 0; }
-  .board-court .board-shirt { width: clamp(48px, 18dvh, 76px); height: clamp(48px, 18dvh, 76px); }
-  .board-court .board-shirt > span { font-size: clamp(26px, 9dvh, 36px); }
+  .board-court .board-shirt { width: clamp(32px, calc(50dvh - 90px), 72px); height: clamp(32px, calc(50dvh - 90px), 72px); }
+  .board-court .board-shirt > span { font-size: clamp(20px, 8dvh, 36px); }
   .board-player-name { font-size: 12px; }
   .board-replacement { font-size: 9px; bottom: -12px; }
   .board-court-caption { font-size: 8px; margin-top: 6px; white-space: nowrap; }
   .board-court-caption b { font-size: 8px; }
-  .rotation-controls { min-width: 0; max-height: calc(100dvh - 52px); overflow-y: auto; overscroll-behavior: contain; padding-right: 3px; gap: 9px; }
-  .board-card, .presenting .board-card { padding: 10px; }
+  .rotation-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; max-height: none; overflow: visible; padding: 0 0 20px; gap: 18px; }
+  .rotation-card, .board-save-note { grid-column: 1 / -1; }
+  .board-card, .presenting .board-card { padding: 20px; }
   .board-control-title { margin-bottom: 8px; font-size: 9px; }
   .board-tag { padding: 3px 5px; }
-  .board-rotation-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .board-rotation-tabs button { min-height: 38px; font-size: 16px; }
+  .board-rotation-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .board-rotation-tabs button { min-height: 48px; font-size: 18px; }
   .board-rotate-actions { margin-top: 8px; grid-template-columns: 44px 1fr; }
   .board-phase, .presenting .board-phase { margin-top: 8px; }
-  .board-phase button { min-height: 34px; font-size: 10px; }
+  .board-phase button { min-height: 44px; font-size: 12px; }
   .board-service-note, .presenting .board-service-note { margin-top: 6px; font-size: 9px; }
-  .board-tools, .presenting .board-tools { padding: 0 10px; }
+  .board-tools, .presenting .board-tools { padding: 4px 20px; }
   .board-tool { min-height: 44px; font-size: 11px !important; }
   .board-libero-row { gap: 8px; }
   .board-libero-row strong { font-size: 11px; }
   .board-libero-row small { font-size: 9px; }
   .board-libero-row .board-secondary { padding: 6px; min-height: 40px; }
   .rotation-footer { display: none; }
-  .board-notice { position: fixed; bottom: 10px; left: 20px; right: 20px; z-index: 10; margin: 0; padding: 9px 13px; background: #182437; }
+  .board-notice { position: static; margin: 12px auto; padding: 9px 13px; background: #182437; }
   .presenting .rotation-controls { align-self: start; }
 }
 @media(prefers-reduced-motion:reduce){.rotation-app *{scroll-behavior:auto!important;transition:none!important}}
