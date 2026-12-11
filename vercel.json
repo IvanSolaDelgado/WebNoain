@@ -8,6 +8,10 @@
   ],
   "headers": [
     {
+      "source": "/pizarra-rayo",
+      "headers": [{"key":"X-Robots-Tag","value":"noindex, nofollow"}]
+    },
+    {
       "source": "/gestion-rayo",
       "headers": [
         {
