@@ -25,16 +25,18 @@
   .board-rotation-mark strong, .presenting .board-rotation-mark strong { font-size: 25px; }
   .board-court-wrap, .presenting .board-court-wrap { max-width: none; }
   .board-net-label { padding-bottom: 5px; font-size: 7px; }
-  .board-court { aspect-ratio: auto; height: calc(100dvh - 120px); min-height: 0; }
-  .board-zone { height: 50%; }
+  .board-court { container-type: size; aspect-ratio: auto; height: calc(100dvh - 120px); min-height: 0; }
+  .board-zone { height: 50%; padding: 4px 10px; justify-content: center; }
   .z4, .z3, .z2 { top: 0; }
   .z5, .z6, .z1 { top: 50%; }
-  .board-zone-label { margin-bottom: 3px; font-size: 9px; }
-  .board-player { gap: 4px; padding-top: 0; }
-  .board-court .board-shirt { width: clamp(32px, calc(50dvh - 90px), 72px); height: clamp(32px, calc(50dvh - 90px), 72px); }
-  .board-court .board-shirt > span { font-size: clamp(20px, 8dvh, 36px); }
-  .board-player-name { font-size: 12px; }
-  .board-replacement { font-size: 9px; bottom: -12px; }
+  .board-zone-label { flex-shrink: 0; margin-bottom: 4px; font-size: 9px; line-height: 1; }
+  .board-player { flex: 0 0 auto; gap: 4px; padding: 0; }
+  .board-court .board-shirt { width: min(64px, 20cqh); height: min(64px, 20cqh); }
+  .board-court .board-shirt > span { font-size: min(30px, 11cqh); }
+  .board-court .board-shirt svg { width: min(22px, 12cqh); height: min(22px, 12cqh); }
+  .board-court .captain-badge { width: 16px; height: 16px; font-size: 8px; }
+  .board-player-name { font-size: 11px; line-height: 14px; }
+  .board-replacement { font-size: 8px; line-height: 8px; bottom: -9px; }
   .board-court-caption { font-size: 8px; margin-top: 6px; white-space: nowrap; }
   .board-court-caption b { font-size: 8px; }
   .rotation-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; max-height: none; overflow: visible; padding: 0 0 20px; gap: 18px; }
@@ -58,4 +60,5 @@
   .board-notice { position: static; margin: 12px auto; padding: 9px 13px; background: #182437; }
   .presenting .rotation-controls { align-self: start; }
 }
+@media (orientation: landscape) and (max-height: 280px) { .board-zone-label { display: none; } }
 @media(prefers-reduced-motion:reduce){.rotation-app *{scroll-behavior:auto!important;transition:none!important}}
