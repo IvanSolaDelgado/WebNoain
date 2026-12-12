@@ -12,7 +12,7 @@ export const HeroSection: React.FC = () => {
         <img
           src="/hero-noain.jpg"
           alt="Voleibol Noáin"
-          className="h-full w-full object-cover object-center"
+          className="hero-background h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/50 to-slate-950"></div>
       </div>

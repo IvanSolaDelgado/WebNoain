@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Compensate for the ball sitting slightly left of the source image's center. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-background { object-position: 48% center; }
+}
+
 @theme {
   /* 1. Tu Fuente Montserrat */
   --font-sans: "Montserrat", sans-serif;
