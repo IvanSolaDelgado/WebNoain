@@ -1,6 +1,6 @@
 # Pizarra de rotaciones
 
-Ruta experimental: `/pizarra-rayo`. Solo habilitada cuando VERCEL_ENV no es production; sin entrada en menús ni sitemap y con noindex. El enlace no constituye autenticación. No contiene datos compartidos del club ni añade servicios de pago.
+Ruta: `/pizarra-rayo`, preparada también para producción; sin entrada en menús ni sitemap y con noindex. El enlace no constituye autenticación. No contiene datos compartidos del club ni añade servicios de pago.
 
 Cada navegador guarda hasta 30 equipos de 24 jugadores en localStorage (`cvnoain-rotation-board-v1`). Incluye plantilla, roles, seis inicial, rotación, fase y reemplazo de líbero. No hay sincronización entre dispositivos. Mis equipos permite exportar/importar JSON, conservando los equipos anteriores. Borrar los datos del navegador borra su copia local.
 

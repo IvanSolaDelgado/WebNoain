@@ -18,18 +18,17 @@ import {
 } from "./pages/LegalPages";
 
 const AdminPage = lazy(() => import("./pages/AdminPage"));
-const boardEnabled = process.env.VERCEL_ENV !== "production";
-const RotationBoard = boardEnabled ? lazy(() => import("./pages/RotationBoard")) : NotFound;
+const RotationBoard = lazy(() => import("./pages/RotationBoard"));
 
 const SiteRoutes: React.FC = () => {
   const admin = useLocation().pathname === "/gestion-rayo";
-  const board = useLocation().pathname === "/pizarra-rayo" && boardEnabled;
+  const board = useLocation().pathname === "/pizarra-rayo";
   return (
       <main className="w-full min-h-screen bg-slate-950">
         {!admin && !board && <Navbar />}
 
         <Routes>
-          <Route path="/pizarra-rayo" element={boardEnabled ? <Suspense fallback={<div className="min-h-screen bg-slate-950" />}><RotationBoard /></Suspense> : <NotFound />} />
+          <Route path="/pizarra-rayo" element={<Suspense fallback={<div className="min-h-screen bg-slate-950" />}><RotationBoard /></Suspense>} />
           <Route path="/gestion-rayo" element={<Suspense fallback={<div className="min-h-screen bg-slate-950" />}><AdminPage /></Suspense>} />
           {/* RUTA: PORTADA (HOME) */}
           <Route
